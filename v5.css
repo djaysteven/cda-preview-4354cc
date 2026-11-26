@@ -231,3 +231,25 @@ html:not(.js) .split .w>span{transform:none;opacity:1}
   .m-gl .hero__media{order:-1}
   .m-gl .frame--hero{aspect-ratio:auto;height:clamp(220px,34svh,330px);max-height:none}
 }
+/* v6.1 (26 Nov): unfolded foldables / small tablets (iPhone Duo open: 760×900 upright, 900×760 sideways).
+   Phones (<700px, or short landscape) and laptops (≥1024px) are untouched. */
+@media (min-width:700px) and (max-width:899px) and (orientation:portrait) and (min-height:600px){
+  .mark--xl{width:min(100%,560px)}
+  .hero__lede{max-width:34ch;font-size:clamp(1.3rem,1rem + 1.4vw,1.7rem)}
+  .hero__text{gap:clamp(20px,3svh,34px)}
+  .hero__ctas .btn,.hero__ctas a{min-height:52px;padding-inline:30px}
+  .hero__facts dd{font-size:1.02rem}
+  .m-gl .frame--hero{height:clamp(300px,40svh,460px)}
+}
+@media (min-width:700px) and (max-width:1023px) and (min-height:600px){
+  /* the 3D dish gets its own column, as on laptops, so it never crosses the copy */
+  .m-gl .house__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,48px)}
+  .m-gl .house__aside{display:flex;flex-direction:column}
+  .m-gl .house__grid .label{position:static}
+  .m-gl .wslot--house{min-height:min(56svh,520px);margin-top:24px}
+  .m-gl .courses__intro{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .m-gl .wslot--courses{order:0;min-height:min(46svh,440px)}
+  .m-gl .well__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,48px)}
+  .m-gl .wslot--well{height:min(40svh,380px)}
+  .m-gl .wslot--reserve{margin-bottom:32px}
+}
